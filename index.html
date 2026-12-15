@@ -14,10 +14,10 @@
         <ul>
             <li><a href="#products">Продукция</a></li>
             <li><a href="#specs">Характеристики</a></li>
-            <li><a href="mailto:info@ionfiltry.ru">Контакты</a></li>
+            <li><a href="#demo-note">О демонстрации</a></li>
         </ul>
     </nav>
-    <div class="burger" id="burger"><span></span></div>
+    <button type="button" class="burger" id="burger" aria-label="Меню" aria-controls="nav-menu" aria-expanded="false"><span></span></button>
 </header>
 
 <section class="hero">
@@ -25,7 +25,7 @@
     <div class="hero-content">
         <h1>Ионные фильтры для очистки воды</h1>
         <p>Профессиональные решения: оптовые поставки и высокое качество оборудования.</p>
-        <a href="#specs" class="btn">Запросить прайс</a>
+        <a href="#specs" class="btn">Характеристики</a>
         
         <div class="hero-cards">
             <div class="card">
@@ -72,7 +72,7 @@
 
 <section id="specs" class="specs-section">
     <h2>Технические характеристики</h2>
-    <table class="specs-table">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Таблица технических характеристик"><table class="specs-table">
         <thead>
             <tr>
                 <th>Наименование</th>
@@ -88,9 +88,10 @@
             <tr><td>Фильтр Iron</td><td>Удаление железа</td><td>0.4-0.6</td><td>1.8</td></tr>
             <tr><td>Фильтр Ultra</td><td>Деминерализация</td><td>0.4-0.5</td><td>2.3</td></tr>
         </tbody>
-    </table>
+    </table></div>
 </section>
 
+<footer id="demo-note">Демонстрационный сайт. Характеристики приведены для примера.</footer>
 <script src="script.js"></script>
 </body>
 </html>

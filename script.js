@@ -10,15 +10,12 @@ window.addEventListener('scroll', () => {
 const burger = document.getElementById('burger');
 const navMenu = document.getElementById('nav-menu');
 
-burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
-
-// закрывать меню после перехода по ссылке
-navMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-        burger.classList.remove('active');
-        navMenu.classList.remove('active');
-    });
-});
+function setMenu(open) {
+    burger.classList.toggle('active', open);
+    navMenu.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', String(open));
+}
+burger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
+navMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { setMenu(false); if (matchMedia('(max-width: 768px)').matches) burger.focus(); }));
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && navMenu.classList.contains('active')) { setMenu(false); burger.focus(); } });
+matchMedia('(max-width: 768px)').addEventListener('change', () => setMenu(false));
